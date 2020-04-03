@@ -71,7 +71,7 @@ Loop this line of code for different values of tree Depth.
 
 ### Random Forests:
 >> from sklearn.ensemble import RandomForestRegressor
->> forest_model.fit(train_X, train_y)
+>> forest_model = RandomForestRegressor(random_state = 1)
 
 
 
