@@ -48,6 +48,7 @@ Making prediction
 
 Calculate mean absolute error
 >> from sklearn.metrics import mean_absolute_error
+-
 >> mean_absolute_error(y, data_model.predict(X))
 
 So far the example is based on "in-sample" scores. That not good practice. 
