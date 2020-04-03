@@ -18,6 +18,12 @@ See a list of all columns in the dataset. This helps to select variables/columns
 
 Drop missing values
 >> data_frame = data_frame.dropna(axis=0)
+axis:
+0 , to drop rows with missing values
+1 , to drop columns with missing values
+
+
+
 
 Selecting the prediction target (Convention is to call it y). We will choose the column we want to predict
 >> y = data_frame.<target_column>
