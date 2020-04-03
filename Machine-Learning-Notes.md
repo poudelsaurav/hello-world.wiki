@@ -39,10 +39,31 @@ Define Model
 >> data_model = DecisionTreeRegressor(random_state=1)
 
 Fit Model
->> melbourne_model.fit(X, y)
+>> data_model.fit(X, y)
 
 Making prediction
 >> data_model.predict(X)
+
+### Model Validation:
+
+Calculate mean absolute error
+>> from sklearn.metrics import mean_absolute_error
+>> mean_absolute_error(y, data_model.predict(X))
+
+So far the example is based on "in-sample" scores. That not good practice. 
+Next step is to split data into train and validation data for both features and target.
+Split is based on random number generator.
+>> from sklearn.model_selection import train_test_split
+>> train_X, val_X, train_y, val_y = train_test_split(X, y, random_state = <#num>)
+
+Define and fit model based on training data.
+>> data_model = DecisionTreeRegressor(random_state = <#num>)
+>> data_model.fit(train_X, train_y)
+
+Get predicted prices on validation data.
+>> val_predictions = data_model.predict(val_X)
+>> mean_abolute_error(val_y, val_predictions)
+
 
 
 
