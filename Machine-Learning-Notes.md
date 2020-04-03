@@ -1,4 +1,4 @@
-_Notes are based on my work with Kaggle courses and competitions. _
+__Notes are based on my work with Kaggle courses and competitions. __
 
 # Course1: Intro to machine learning
 
