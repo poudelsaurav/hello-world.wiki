@@ -51,7 +51,7 @@ Calculate mean absolute error
 >> mean_absolute_error(y, data_model.predict(X))
 
 So far the example is based on "in-sample" scores. That not good practice. 
-Next step is to split data into train and validation data for both features and target.
+The next step is to split data into train and validation data for both features and targets.
 Split is based on random number generator.
 >> from sklearn.model_selection import train_test_split
 >> train_X, val_X, train_y, val_y = train_test_split(X, y, random_state = <#num>)
@@ -63,6 +63,18 @@ Define and fit model based on training data.
 Get predicted prices on validation data.
 >> val_predictions = data_model.predict(val_X)
 >> mean_abolute_error(val_y, val_predictions)
+
+### Underfitting and Overfitting:
+Basically it is a trial and error method to find the best possible MAE for a chosen model.
+Loop this line of code for different values of tree Depth. 
+>> model = DecisionTreeRegressor(max_leaf_nodes = max_leaf_nodes, random_state = <#num>)
+
+### Random Forests:
+>> from sklearn.ensemble import RandomForestRegressor
+>> forest_model.fit(train_X, train_y)
+
+
+
 
 
 
