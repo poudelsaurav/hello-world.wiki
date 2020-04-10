@@ -84,6 +84,10 @@ Loop this line of code for different values of tree Depth.
 -
 >> forest_model = RandomForestRegressor(random_state = 1)
 
+# Course2: Intermediate machine learning
+
+### Dealing with missing values.
+
 
 
 
