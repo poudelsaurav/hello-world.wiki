@@ -136,7 +136,7 @@ my_imputer = SimpleImputer()
 imputed_X_train_plus = pd.DataFrame(my_imputer.fit_transform(X_train_plus))
 imputed_X_valid_plus = pd.DataFrame(my_imputer.transform(X_valid_plus))
 
-# Imputation removed column names; put them back
+###### Imputation removed column names; put them back
 imputed_X_train_plus.columns = X_train_plus.columns
 imputed_X_valid_plus.columns = X_valid_plus.columns
 
