@@ -151,6 +151,24 @@ In this approach, we impute the missing values, as before. And, additionally, fo
 >> print("MAE from Approach 3 (An Extension to Imputation):")
 >> print(score_dataset(imputed_X_train_plus, imputed_X_valid_plus, y_train, y_valid))
 
+### Categorical variables
+A categorical variable takes only a limited number of values.
+
+Consider a survey that asks how often you eat breakfast and provides four options: "Never", "Rarely", "Most 
+days", or "Every day". In this case, the data is categorical, because responses fall into a fixed set of categories.
+
+Three Approaches
+1. Drop Categorical Variables
+>>drop_X_train = X_train.select_dtypes(exclude=['object'])
+
+>>drop_X_valid = X_valid.select_dtypes(exclude=['object'])
+
+>>print("MAE from Approach 1 (Drop categorical variables):")
+
+>> print(score_dataset(drop_X_train, drop_X_valid, y_train, y_valid))
+
+2. Label Encoding
+Label encoding assigns each unique value to a different integer.
 
 
 
