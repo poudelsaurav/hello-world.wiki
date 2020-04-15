@@ -321,8 +321,9 @@ It begins by initializing the ensemble with a single model, whose predictions ca
 
 >> print("Mean Absolute Error: " + str(mean_absolute_error(predictions, y_valid)))
 
-Parameter Tuning
-n_estimators specifies how many times to go through the modeling cycle
+Parameter Tuning:
+
+**n_estimators**: specifies how many times to go through the modeling cycle
 >> my_model = XGBRegressor(n_estimators=500)
 
 early_stopping_rounds offers a way to automatically find the ideal value for n_estimators. Early stopping causes the model to stop iterating when the validation score stops improving, even if we aren't at the hard stop for n_estimators
