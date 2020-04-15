@@ -88,9 +88,38 @@ Loop this line of code for different values of tree Depth.
 
 ### Dealing with missing values.
 
+Three Approaches
+1. A Simple Option: Drop Columns with Missing Values
+Example:
 
+# Get names of columns with missing values
+cols_with_missing = [col for col in X_train.columns
+                     if X_train[col].isnull().any()]
 
+# Drop columns in training and validation data
+reduced_X_train = X_train.drop(cols_with_missing, axis=1)
+reduced_X_valid = X_valid.drop(cols_with_missing, axis=1)
 
+print(score_dataset(reduced_X_train, reduced_X_valid, y_train, y_valid))
+
+2) A Better Option: Imputation
+Imputation fills in the missing values with some number
+
+from sklearn.impute import SimpleImputer
+
+# Imputation
+my_imputer = SimpleImputer()
+imputed_X_train = pd.DataFrame(my_imputer.fit_transform(X_train))
+imputed_X_valid = pd.DataFrame(my_imputer.transform(X_valid))
+
+# Imputation removed column names; put them back
+imputed_X_train.columns = X_train.columns
+imputed_X_valid.columns = X_valid.columns
+
+print("MAE from Approach 2 (Imputation):")
+print(score_dataset(imputed_X_train, imputed_X_valid, y_train, y_valid))
+
+3) An Extension To Imputation
 
 
 
