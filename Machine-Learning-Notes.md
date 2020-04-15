@@ -356,4 +356,8 @@ On larger datasets where the runtime is a consideration, you can use parallelism
                 verbose=False)
 
 
+### Data Leakage
+Data leakage (or leakage) happens when your training data contains information about the target, but similar data will not be available when the model is used for prediction
+
+The solution in such case is to drop leaky predictions from the dataset.
 
