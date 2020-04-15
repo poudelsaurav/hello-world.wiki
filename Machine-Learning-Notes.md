@@ -321,12 +321,12 @@ It begins by initializing the ensemble with a single model, whose predictions ca
 
 >> print("Mean Absolute Error: " + str(mean_absolute_error(predictions, y_valid)))
 
-Parameter Tuning:
+**Parameter Tuning:**
 
 **n_estimators**: specifies how many times to go through the modeling cycle
 >> my_model = XGBRegressor(n_estimators=500)
 
-early_stopping_rounds offers a way to automatically find the ideal value for n_estimators. Early stopping causes the model to stop iterating when the validation score stops improving, even if we aren't at the hard stop for n_estimators
+**early_stopping_rounds**: offers a way to automatically find the ideal value for n_estimators. Early stopping causes the model to stop iterating when the validation score stops improving, even if we aren't at the hard stop for n_estimators
 
 >> my_model = XGBRegressor(n_estimators=500)
 
@@ -335,7 +335,7 @@ early_stopping_rounds offers a way to automatically find the ideal value for n_e
                 eval_set=[(X_valid, y_valid)],
                 verbose=False)
 
-learning_rate
+**learning_rate:**
 Instead of getting predictions by simply adding up the predictions from each component model, we can multiply the predictions from each model by a small number (known as the learning rate) before adding them in.
 
 >> my_model = XGBRegressor(n_estimators=1000, learning_rate=0.05)
@@ -345,8 +345,8 @@ Instead of getting predictions by simply adding up the predictions from each com
                 eval_set=[(X_valid, y_valid)], 
                 verbose=False)
 
-n_jobs
-On larger datasets where runtime is a consideration, you can use parallelism to build your models faster. It's common to set the parameter n_jobs equal to the number of cores on your machine. On smaller datasets, this won't help.
+**n_jobs:**
+On larger datasets where the runtime is a consideration, you can use parallelism to build your models faster. It's common to set the parameter n_jobs equal to the number of cores on your machine. On smaller datasets, this won't help.
 
 >> my_model = XGBRegressor(n_estimators=1000, learning_rate=0.05, n_jobs=4)
 
@@ -354,5 +354,6 @@ On larger datasets where runtime is a consideration, you can use parallelism to 
                 early_stopping_rounds=5, 
                 eval_set=[(X_valid, y_valid)], 
                 verbose=False)
+
 
 
